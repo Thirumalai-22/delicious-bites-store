@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delicious Bites - Restaurant Menu</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div class="app-wrapper"><!-- Promo Banner -->
+   <div class="promo-banner">
+    🎉 Use code <span class="promo-code">FIRST30</span> for 30% off your first order! 🎉
+   </div><!-- Navigation -->
+   <nav class="navbar-custom">
+    <div class="container">
+     <div class="nav-content"><span class="brand-name" id="brand-name" onclick="navigateTo('home')">Delicious Bites</span>
+      <ul class="nav-links">
+       <li><span class="nav-link" onclick="navigateTo('home')"><span class="nav-icon">🏠</span> Home</span></li>
+       <li><span class="nav-link" onclick="scrollToSection('menu')"><span class="nav-icon">🍽️</span> Menu</span></li>
+       <li><span class="nav-link" onclick="scrollToSection('offers')"><span class="nav-icon">🎁</span> Special Offers</span></li>
+        <li><span class="nav-link" onclick="scrollToSection('about')"><span class="nav-icon">ℹ️</span> About</span></li>
+        {% if session.get('user_id') %}
+        <li><span class="nav-link" onclick="window.location.href='/my_orders'"><span class="nav-icon">📋</span> My Orders</span></li>
+        {% endif %}
+       <li><button class="cart-button" onclick="openCart()"> 🛒 Cart <span class="cart-badge" id="cart-badge">{{ cart_count }}</span> </button></li>
+       <li>
+        <div class="auth-nav-buttons">
+{% if session.get('admin_id') %}
+    <span style="margin-right:1rem; font-weight:bold; color: #ff6b6b;">Admin Mode</span>
+    <button class="nav-auth-btn nav-register-btn" onclick="navigateTo('admin-dashboard')">📊 Dashboard</button>
+    <button class="nav-auth-btn nav-login-btn" onclick="window.location.href='/admin/logout'">Logout</button>
+{% elif session.get('user_id') %}
+    <span style="margin-right:1rem; font-weight:bold;">Hi, {{ session.get('user_name') }}</span>
+    <button class="nav-auth-btn nav-login-btn" onclick="window.location.href='/api/logout'">Logout</button>
+{% else %}
+    <button class="nav-auth-btn nav-login-btn" onclick="navigateTo('login')">👤 Login</button> 
+    <button class="nav-auth-btn nav-register-btn" onclick="navigateTo('register')">✨ Register</button>
+    <button class="nav-link" style="background:none; border:none; padding:0; margin-left:1rem;" onclick="navigateTo('admin-login')">🛡️</button>
+{% endif %}
+
+        </div></li>
+      </ul>
+     </div>
+    </div>
+   </nav><!-- Home Page -->
+   <div id="home-page" class="page active"><!-- Hero Section -->
+    <section class="hero-section" id="home">
+     <div class="hero-bg"></div>
+     <div class="container">
+      <div class="hero-content-wrapper">
+       <div>
+        <h1 class="hero-title" id="hero-title">Taste the <span class="hero-title-gradient">Extraordinary</span> Today</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Experience culinary excellence delivered to your doorstep. Fresh ingredients, passionate chefs, unforgettable flavors.</p><button class="hero-btn" onclick="scrollToSection('menu')"> Order Now 
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" />
+         </svg></button>
+       </div>
+       <div class="hero-image"><span class="hero-emoji">🍽️</span>
+       </div>
+      </div>
+     </div>
+    </section><!-- Stats Section -->
+    <section class="stats-section">
+     <div class="container">
+      <div class="stats-grid">
+       <div class="stat-card">
+        <div class="stat-number">
+         50K+
+        </div>
+        <div class="stat-label">
+         Happy Customers
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-number">
+         120+
+        </div>
+        <div class="stat-label">
+         Menu Items
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-number">
+         15+
+        </div>
+        <div class="stat-label">
+         Expert Chefs
+        </div>
+       </div>
+       <div class="stat-card">
+        <div class="stat-number">
+         4.9
+        </div>
+        <div class="stat-label">
+         Average Rating
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Categories Section -->
+    <section class="categories-section">
+     <div class="container">
+      <div class="section-header">
+       <div class="section-label">
+        Categories
+       </div>
+       <h2 class="section-title">Explore Our Menu</h2>
+      </div>
+      <div class="categories-grid">
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">🥟</span>
+        <div class="category-name">
+         Starters
+        </div>
+        <div class="category-count">
+         14 items
+        </div>
+       </div>
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">🍛</span>
+        <div class="category-name">
+         Main Course
+        </div>
+        <div class="category-count">
+         16 items
+        </div>
+       </div>
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">🍔</span>
+        <div class="category-name">
+         Snacks
+        </div>
+        <div class="category-count">
+         18 items
+        </div>
+       </div>
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">🍨</span>
+        <div class="category-name">
+         Desserts
+        </div>
+        <div class="category-count">
+         13 items
+        </div>
+       </div>
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">☕</span>
+        <div class="category-name">
+         Beverages
+        </div>
+        <div class="category-count">
+         14 items
+        </div>
+       </div>
+       <div class="category-card" onclick="scrollToSection('menu')"><span class="category-icon">🥞</span>
+        <div class="category-name">
+         Breakfast
+        </div>
+        <div class="category-count">
+         10 items
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Menu Section -->
+    <section class="menu-section" id="menu">
+     <div class="container">
+      <div class="section-header">
+       <div class="section-label">
+        Our Menu
+       </div>
+        <h2 class="section-title">Delicious Food Menu</h2>
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <input type="text" id="food-search" placeholder="Search for food..." style="padding: 0.75rem 1.5rem; border-radius: 50px; border: 1px solid #333; background: #1a1a1a; color: white; width: 100%; max-width: 400px;" onkeyup="filterFood()">
+            <select id="category-filter" style="padding: 0.75rem 1.5rem; border-radius: 50px; border: 1px solid #333; background: #1a1a1a; color: white;" onchange="filterFood()">
+                <option value="all">All Categories</option>
+                <option value="Burgers">Burgers</option>
+                <option value="Pizza">Pizza</option>
+                <option value="Sandwich">Sandwich</option>
+                <option value="Pasta">Pasta</option>
+                <option value="Desserts">Desserts</option>
+                <option value="Beverages">Beverages</option>
+            </select>
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        {% for item in food_items %}
+        <div class="menu-card" data-category="{{ item.category }}" data-title="{{ item.title|lower }}">
+         <div class="menu-image">
+          {% if item.badge %}
+          <div class="menu-badge">
+           {{ item.badge }}
+          </div> 
+          {% endif %}
+          {{ item.image_emoji }}
+         </div>
+         <div class="menu-content">
+          <h3 class="menu-title">{{ item.title }}</h3>
+          <p class="menu-description">{{ item.description }}</p>
+          <div class="menu-footer">
+           <div class="menu-price">
+            ₹{{ item.price }}
+           </div>
+           <button class="cart-button" onclick="addToCart({{ item.id }})" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;">Add</button>
+          </div>
+         </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </section><!-- Offers Section -->
+    <section class="offers-section" id="offers">
+     <div class="container">
+      <div class="offer-card">
+       <div class="offer-content">
+        <div class="offer-tag">
+         ⏰ Limited Time Offer
+        </div>
+        <h2 class="offer-title">Get 30% Off On Your First Order!</h2>
+        <p class="offer-desc">Use code FIRST30 at checkout and enjoy amazing discounts on your favorite meals.</p><button class="offer-btn" onclick="scrollToSection('menu')">Order Now</button>
+       </div>
+       <div class="offer-image">
+        🍕
+       </div>
+      </div>
+     </div>
+    </section><!-- Features -->
+    <section class="features-section">
+     <div class="container">
+      <div class="section-header">
+       <div class="section-label">
+        Why Choose Us
+       </div>
+       <h2 class="section-title">What Makes Us Special</h2>
+      </div>
+      <div class="features-grid">
+       <div class="feature-card">
+        <div class="feature-icon">
+         🚀
+        </div>
+        <h3 class="feature-title">Fast Delivery</h3>
+        <p class="feature-desc">Get your food delivered in 30 minutes or less, piping hot and fresh.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         👨‍🍳
+        </div>
+        <h3 class="feature-title">Expert Chefs</h3>
+        <p class="feature-desc">Our world-class chefs prepare every dish with passion and precision.</p>
+       </div>
+       <div class="feature-card">
+        <div class="feature-icon">
+         🥗
+        </div>
+        <h3 class="feature-title">Fresh Ingredients</h3>
+        <p class="feature-desc">We source only the freshest, highest quality ingredients daily.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Testimonials -->
+    <section class="testimonials-section" id="about">
+     <div class="container">
+      <div class="section-header">
+       <div class="section-label">
+        Testimonials
+       </div>
+       <h2 class="section-title">What Our Customers Say</h2>
+      </div>
+      <div class="testimonials-grid">
+       <div class="testimonial-card">
+        <div class="testimonial-header">
+         <div class="testimonial-avatar">
+          JD
+         </div>
+         <div>
+          <div class="testimonial-name">
+           John Doe
+          </div>
+          <div class="testimonial-rating">
+           ⭐⭐⭐⭐⭐
+          </div>
+         </div>
+        </div>
+        <p class="testimonial-text">"Absolutely amazing food! The delivery was super fast and the burger was still hot. Best online ordering experience ever!"</p>
+       </div>
+       <div class="testimonial-card">
+        <div class="testimonial-header">
+         <div class="testimonial-avatar">
+          SM
+         </div>
+         <div>
+          <div class="testimonial-name">
+           Sarah Miller
+          </div>
+          <div class="testimonial-rating">
+           ⭐⭐⭐⭐⭐
+          </div>
+         </div>
+        </div>
+        <p class="testimonial-text">"I order from here every week. The pizza is authentic Italian and the pasta is to die for. Highly recommend!"</p>
+       </div>
+       <div class="testimonial-card">
+        <div class="testimonial-header">
+         <div class="testimonial-avatar">
+          MJ
+         </div>
+         <div>
+          <div class="testimonial-name">
+           Mike Johnson
+          </div>
+          <div class="testimonial-rating">
+           ⭐⭐⭐⭐⭐
+          </div>
+         </div>
+        </div>
+        <p class="testimonial-text">"The sushi here is the freshest I've had outside of Japan. Amazing quality and presentation. 10/10!"</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="footer-section">
+     <div class="container">
+      <div class="footer-grid">
+       <div>
+        <div class="footer-brand" id="footer-brand">
+         Delicious Bites
+        </div>
+        <p class="footer-desc" id="footer-tagline">Experience culinary excellence delivered to your doorstep. Fresh, fast, and flavorful.</p>
+        <div class="social-links"><span class="social-link">📘</span> <span class="social-link">📸</span> <span class="social-link">🐦</span> <span class="social-link">▶️</span>
+        </div>
+       </div>
+       <div>
+        <h4 class="footer-title">Quick Links</h4>
+        <ul class="footer-links">
+         <li><span onclick="navigateTo('home')">Home</span></li>
+         <li><span onclick="scrollToSection('menu')">Menu</span></li>
+         <li><span onclick="scrollToSection('offers')">Offers</span></li>
+         <li><span onclick="scrollToSection('about')">About Us</span></li>
+        </ul>
+       </div>
+       <div>
+        <h4 class="footer-title">Contact Us</h4>
+        <ul class="footer-links">
+         <li>📍 123 Food Street, Cuisine City</li>
+         <li>📞 +1 (555) 123-4567</li>
+         <li>✉️ hello@deliciousbites.com</li>
+         <li>⏰ Open: 10AM - 11PM Daily</li>
+        </ul>
+       </div>
+      </div>
+      <div class="footer-bottom">
+       <p>© 2024 Delicious Bites. All rights reserved. Made with ❤️</p>
+      </div>
+     </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:2000; align-items:center; justify-content:center;">
+        <div style="background:var(--secondary-surface); width:90%; max-width:500px; border-radius:20px; padding:2rem; position:relative;">
+            <span onclick="closeCart()" style="position:absolute; top:15px; right:20px; font-size:1.5rem; cursor:pointer;">&times;</span>
+            <h2 style="margin-bottom:1rem; font-family:'Playfair Display',serif; font-size:2rem;">Your Cart</h2>
+            <div id="cart-items" style="max-height:300px; overflow-y:auto; margin-bottom:1rem;">
+                <!-- Items will be injected here -->
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem;">
+                <span style="font-size:1.2rem; font-weight:600;">Total:</span>
+                <span id="cart-total" style="font-size:1.5rem; font-weight:700; color:var(--primary-action);">₹0</span>
+            </div>
+            <button onclick="checkout()" style="width:100%; padding:1rem; background:var(--primary-action); color:white; border:none; border-radius:12px; font-weight:600; margin-top:1rem; cursor:pointer;">Proceed to Checkout</button>
+        </div>
+    </div>
+
+   </div><!-- Login Page -->
+   <div id="login-page" class="page">
+    <section class="auth-page">
+     <div class="auth-container"><span class="back-home" onclick="navigateTo('home')"> ← Back to Home </span>
+      <div class="auth-header">
+       <h1 class="auth-title">Welcome Back</h1>
+       <p class="auth-subtitle">Login to your account to continue</p>
+      </div><!-- Social Login Buttons -->
+      <div class="social-login-buttons"><button class="social-btn" onclick="handleSocialLogin('google')"> <span class="social-icon">🔵</span> Google </button> <button class="social-btn" onclick="handleSocialLogin('facebook')"> <span class="social-icon">📘</span> Facebook </button>
+      </div>
+      <div class="social-login-divider">
+       OR
+      </div>
+      <div class="success-message" id="login-success">
+       ✓ Login successful! Welcome back!
+      </div>
+      <form class="auth-form" id="login-form">
+       <div class="form-group"><label class="form-label" for="login-email">Email Address</label> <input type="email" id="login-email" class="auth-input" placeholder="Enter your email" required>
+       </div>
+       <div class="form-group"><label class="form-label" for="login-password">Password</label> <input type="password" id="login-password" class="auth-input" placeholder="Enter your password" required>
+       </div><button type="submit" class="auth-btn">Login</button>
+      </form>
+      <div class="auth-footer">
+       Don't have an account? <span onclick="navigateTo('register')">Sign up here</span>
+      </div>
+     </div>
+    </section>
+   </div><!-- Register Page -->
+   <div id="register-page" class="page">
+    <section class="auth-page">
+     <div class="auth-container"><span class="back-home" onclick="navigateTo('home')"> ← Back to Home </span>
+      <div class="auth-header">
+       <h1 class="auth-title">Create Account</h1>
+       <p class="auth-subtitle">Join us and start ordering delicious food</p>
+      </div><!-- Social Login Buttons -->
+      <div class="social-login-buttons"><button class="social-btn" onclick="handleSocialLogin('google')"> <span class="social-icon">🔵</span> Google </button> <button class="social-btn" onclick="handleSocialLogin('facebook')"> <span class="social-icon">📘</span> Facebook </button>
+      </div>
+      <div class="social-login-divider">
+       OR
+      </div>
+      <div class="success-message" id="register-success">
+       ✓ Registration successful! Welcome to Delicious Bites!
+      </div>
+      <form class="auth-form" id="register-form">
+       <div class="form-group"><label class="form-label" for="register-name">Full Name</label> <input type="text" id="register-name" class="auth-input" placeholder="Enter your name" required>
+       </div>
+       <div class="form-group"><label class="form-label" for="register-email">Email Address</label> <input type="email" id="register-email" class="auth-input" placeholder="Enter your email" required>
+       </div>
+       <div class="form-group"><label class="form-label" for="register-password">Password</label> <input type="password" id="register-password" class="auth-input" placeholder="Create a password" required>
+        <div class="password-strength" id="password-strength">
+         <div class="password-strength-bar" id="password-strength-bar"></div>
+        </div>
+        <div class="password-strength-text" id="password-strength-text"></div>
+       </div>
+       <div class="form-group"><label class="form-label" for="register-phone">Phone Number</label> <input type="tel" id="register-phone" class="auth-input" placeholder="Enter your phone number" required>
+       </div><button type="submit" class="auth-btn">Create Account</button>
+      </form>
+      <div class="auth-footer">
+       Already have an account? <span onclick="navigateTo('login')">Login here</span>
+      </div>
+     </div>
+    </section>
+   </div><!-- Admin Login Page -->
+   <div id="admin-login-page" class="page">
+    <section class="auth-page">
+     <div class="auth-container"><span class="back-home" onclick="navigateTo('home')"> ← Back to Home </span>
+      <div class="auth-header">
+       <h1 class="auth-title">Admin Access</h1>
+       <p class="auth-subtitle">Restricted area - Admin login only</p>
+      </div>
+      <form class="auth-form" id="admin-login-form">
+       <div class="form-group"><label class="form-label" for="admin-username">Username</label> <input type="text" id="admin-username" class="auth-input" placeholder="Enter username" required>
+       </div>
+       <div class="form-group"><label class="form-label" for="admin-password">Password</label> <input type="password" id="admin-password" class="auth-input" placeholder="Enter password" required>
+       </div><button type="submit" class="auth-btn">Admin Login</button>
+      </form>
+     </div>
+    </section>
+   </div><!-- Admin Dashboard Page -->
+   <div id="admin-dashboard-page" class="page">
+    <section class="auth-page" style="align-items: flex-start; padding-top: 10rem;">
+     <div class="container" style="background: var(--secondary-surface); padding: 3rem; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 5rem;">
+        <h1 class="auth-title" style="margin-bottom: 2rem;">Admin Dashboard</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
+            <!-- Orders Section -->
+            <div style="background: var(--primary-bg); padding: 2rem; border-radius: 20px;">
+                <h2 style="margin-bottom: 1rem; color: var(--secondary-action);">Customer Orders</h2>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; min-width: 600px;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                                <th style="text-align: left; padding: 1rem;">ID</th>
+                                <th style="text-align: left; padding: 1rem;">Customer</th>
+                                <th style="text-align: left; padding: 1rem;">Amount</th>
+                                <th style="text-align: left; padding: 1rem;">Status</th>
+                                <th style="text-align: left; padding: 1rem;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if admin_data %}
+                                {% for order in admin_data.orders %}
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td style="padding: 1rem;">#{{ order.id }}</td>
+                                    <td style="padding: 1rem;">{{ order.name }}</td>
+                                    <td style="padding: 1rem;">₹{{ order.total_amount }}</td>
+                                    <td style="padding: 1rem;">{{ order.status }}</td>
+                                    <td style="padding: 1rem;">
+                                        <form action="/admin/order/update/{{ order.id }}" method="POST" style="display: flex; gap: 0.5rem;">
+                                            <select name="status" style="background: #222; color: white; border: 1px solid #444; border-radius: 4px; padding: 0.25rem;">
+                                                <option value="Pending" {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                                <option value="Preparing" {% if order.status == 'Preparing' %}selected{% endif %}>Preparing</option>
+                                                <option value="Delivered" {% if order.status == 'Delivered' %}selected{% endif %}>Delivered</option>
+                                            </select>
+                                            <button type="submit" class="auth-btn" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;">Update</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr><td colspan="5" style="padding: 1rem; text-align: center;">No orders found or admin not logged in correctly.</td></tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <!-- Add Food Section -->
+                <div style="background: var(--primary-bg); padding: 2rem; border-radius: 20px;">
+                    <h2 style="margin-bottom: 1rem; color: var(--secondary-action);">Add Food Item</h2>
+                    <form action="/admin/food/add" method="POST" class="auth-form">
+                        <input type="text" name="title" placeholder="Title" class="auth-input" required>
+                        <input type="text" name="description" placeholder="Description" class="auth-input" required>
+                        <input type="number" name="price" placeholder="Price (₹)" class="auth-input" required>
+                        <input type="text" name="category" placeholder="Category" class="auth-input" required>
+                        <input type="text" name="image_emoji" placeholder="Emoji (e.g. 🍔)" class="auth-input" required>
+                        <input type="text" name="badge" placeholder="Badge (Optional)" class="auth-input">
+                        <button type="submit" class="auth-btn">Add Food</button>
+                    </form>
+                </div>
+
+                <!-- Manage Food Section -->
+                <div style="background: var(--primary-bg); padding: 2rem; border-radius: 20px; max-height: 500px; overflow-y: auto;">
+                    <h2 style="margin-bottom: 1rem; color: var(--secondary-action);">Manage Menu</h2>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tbody>
+                            {% if admin_data %}
+                                {% for item in admin_data.food_items %}
+                                <tr style="border-bottom: 1px solid rgba(255, 255, 255, 0.05);">
+                                    <td style="padding: 0.5rem;">{{ item.image_emoji }}</td>
+                                    <td style="padding: 0.5rem;">{{ item.title }}</td>
+                                    <td style="padding: 0.5rem;">₹{{ item.price }}</td>
+                                    <td style="padding: 0.5rem;">
+                                        <a href="/admin/food/delete/{{ item.id }}" style="color: #ff6b6b; text-decoration: none;" onclick="return confirm('Delete this item?')">Delete</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cfb6437554db550',t:'MTc3MTM5NTM0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
